@@ -10,6 +10,7 @@ import { createBrandNewsStore,BRAND_NEWS_KEY } from './marcas/novedades-datos.js
 import { newsPage,newsDetail,newsEditorPage,brandNewsSection } from './marcas/novedades.js';
 import { initializeNewsEditor,newsHasChanges,requestNewsLeave,finishNewsEdit,newsExternalChange } from './marcas/novedades-editor.js';
 import { notificationsPage,notificationResults } from './pedidos/notificaciones.js';
+import { createNotificationExperience,createCuteSound,EXPERIENCE_PREFIX } from './pedidos/avisos.js';
 import { createNotificationStore,NOTIFICATIONS_PREFIX,filterNotifications } from './pedidos/notificaciones-datos.js';
 import { productReviewsSection } from './usuario/valoracion.js';
 import { reviewLabels } from './pedidos/valoraciones-datos.js';
@@ -86,6 +87,14 @@ let assistantChat=null,assistantOwner=null,assistantNotice='',assistantInput='',
 let assistantWidgetOpen=false,assistantMenuOpen=false,assistantReplyTimer=null,assistantScheduledId=null;
 const marketplace = createMarketplace({ getSession: () => auth.getSession() });
 const notificationStore=createNotificationStore({getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)});
+const notificationExperience=createNotificationExperience({getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)});
+const notificationSound=createCuteSound();
+function soundEnabled(){try{return session?notificationExperience.read(session).sound:true;}catch{return false;}}
+function primeNotificationSound(){if(soundEnabled())void notificationSound.unlock();}
+document.addEventListener('pointerdown',primeNotificationSound,{capture:true,passive:true});
+document.addEventListener('keydown',primeNotificationSound,{capture:true});
+function playNotificationSound(kind){if(soundEnabled())return notificationSound.play(kind);return Promise.resolve(false);}
+function recordWelcome(kind,brand){try{return notificationExperience.record(session,kind,brand);}catch{return false;}}
 const brandNews=createBrandNewsStore({getSession:()=>auth.getSession(),getCatalog:()=>marketplace.read(true)});
 let newsFilters={},newsActor=null,newsEditId=null,selectedNewsId=null,newsNotice='';
 let products = [...baseProducts], brands = [...baseBrands], allProducts = [...baseAllProducts], catalogIssue = '';
@@ -186,7 +195,7 @@ const userNavigation = [['usuario','Mi inicio','home'], ...navigation.slice(1,3)
 const entrepreneurNavigation = [['emprendedor','Mi inicio','home'], ['mi-marca','Mi marca','store'], ['productos','Productos','hanger'], ['ventas','Ventas','bag']];
 const protectedViews = [...userRoutes, ...entrepreneurRoutes,'solicitudes','mensajes','notificaciones'];
 let notificationFilters={},notificationSnapshot=[];
-function notificationData(){const data=marketplace.notifications();return {...data,read:notificationStore.read(session)};}
+function notificationData(){const data=marketplace.notifications(),experience=notificationExperience.read(session),events=[...experience.activities,...data.events].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)||a.id.localeCompare(b.id));return {...data,events:events.slice(0,300),total:data.total+experience.activities.length,limited:data.limited||events.length>300,read:notificationStore.read(session),soundEnabled:experience.sound};}
 function notificationsView(){
  try{const data=notificationData();if(notificationFilters.type&&notificationFilters.type!=='all'&&!data.events.some(e=>e.type===notificationFilters.type))notificationFilters={...notificationFilters,type:'all',page:1};notificationSnapshot=data.events;return notificationsPage({...data,filters:notificationFilters,role:session.role,esc,icon});}
  catch(error){notificationSnapshot=[];return notificationsPage({error:error.message,role:session?.role,esc,icon});}
@@ -254,7 +263,7 @@ function renderNav() {
   $('#account-controls').hidden = !session;
   let noticeCount=null;
   if(session)try{const data=notificationData();noticeCount=data.events.filter(e=>!Object.hasOwn(data.read,e.id)).length;}catch{}
-  $('#account-controls').innerHTML = session ? `<button class="icon-button notification-bell" id="notifications-button" data-route="notificaciones" aria-label="${noticeCount===null?'Abrir notificaciones, lectura no disponible':'Abrir notificaciones, '+noticeCount+' sin leer'}" ${view==='notificaciones'?'aria-current="page"':''}>${icon('bell')}${noticeCount===null?'<span class="notification-count" aria-hidden="true">!</span>':noticeCount?`<span class="notification-count" aria-hidden="true">${noticeCount>99?'99+':noticeCount}</span>`:''}</button>`+accountMenu({ session, esc }) : '';
+  $('#account-controls').innerHTML = session ? `<button class="icon-button notification-bell ${noticeCount?'has-unread':''}" id="notifications-button" data-route="notificaciones" title="Notificaciones" aria-label="${noticeCount===null?'Abrir notificaciones, lectura no disponible':'Abrir notificaciones, '+noticeCount+' sin leer'}" ${view==='notificaciones'?'aria-current="page"':''}>${icon('bell')}${noticeCount===null?'<span class="notification-count" aria-hidden="true">!</span>':noticeCount?`<span class="notification-count" aria-hidden="true">${noticeCount>99?'99+':noticeCount}</span>`:''}</button>`+accountMenu({ session, esc }) : '';
   $('#demo-actions').hidden = !isUser || isPublic;
   $('#mobile-nav').hidden = !session || isPublic;
   renderAssistantWidget();
@@ -690,6 +699,7 @@ function showAuthError(form, error) {
 }
 async function submitAuth(form, data) {
   if (form.dataset.busy === 'true') return;
+  primeNotificationSound();
   form.dataset.busy = 'true';
   form.setAttribute('aria-busy', 'true');
   form.querySelectorAll('.field-error, #auth-error').forEach(el => { el.hidden = true; el.textContent = ''; });
@@ -701,12 +711,13 @@ async function submitAuth(form, data) {
   try {
     const values = { name: data.get('name'), email: data.get('email'), password: data.get('password'), ...(form.dataset.mode==='registro'?{confirmPassword:data.get('confirmPassword')}:{}) };
     session = await auth[form.dataset.mode === 'registro' ? 'register' : 'login'](values, form.dataset.role);
-    if (form.dataset.mode === 'registro') eventQueue.cuenta();
+    if (form.dataset.mode === 'registro') {eventQueue.cuenta();if(session.role==='emprendedor')recordWelcome('cuenta');}
     resetAccountContext();
     form.reset();
     if(form.dataset.intent && form.dataset.intent===draft?.id && session.role==='usuario') completeJourney();
     else route(sessionHome());
     notify(form.dataset.mode === 'registro' ? 'Tu cuenta está lista. ¡Te damos la bienvenida a Outfitly!' : 'Sesión iniciada. ¡Qué bueno verte de nuevo!');
+    if(form.dataset.mode==='registro'&&session.role==='emprendedor')void playNotificationSound('welcome');
   } catch (error) {
     if (form.isConnected) showAuthError(form, error);
   } finally {
@@ -934,6 +945,20 @@ document.addEventListener('click', e => {
    render();if(action==='news-page'){$('#news-result-count')?.scrollIntoView({block:'start'});$('#news-result-count')?.focus({preventScroll:true});}return;
   }
   if(action==='apply-profile-preferences'){resetCreatorHistory();preferences=creatorDefaults(session?.account,state,{useProfile:true});currentLook=null;editingLookId=null;lookAccepted=false;render();$('#outfit-form select')?.focus({preventScroll:true});notify('Preferencias de Mi perfil aplicadas. Puedes ajustarlas antes de crear.');return;}
+  if(['toggle-notification-sound','test-notification-sound'].includes(action)){
+    if(!session)return;
+    try{
+      if(action==='toggle-notification-sound'){
+        const enabled=notificationExperience.setSound(session,!soundEnabled());
+        refreshNotifications(enabled?'Sonido activado para tus compras y tu emprendimiento.':'Sonido silenciado. Seguirás recibiendo tus avisos.');
+      }else{
+        void playNotificationSound('welcome').then(played=>{
+          const hint=$('#notification-sound-feedback');
+          if(hint)hint.textContent=played?'Así suena Outfitly: un pequeño tintineo para tus buenas noticias.':'No se pudo reproducir. Comprueba el volumen y vuelve a tocar Probar sonido.';
+        });
+      }
+    }catch(error){notify(error.message);}return;
+  }
   if(['refresh-notifications','clear-notification-filters','notification-status','notification-page','read-notification','read-all-notifications','open-notification'].includes(action)){
     if(!session)return;
     try{
@@ -949,6 +974,7 @@ document.addEventListener('click', e => {
           if(target.kind==='request'&&!marketplace.requests().orders.some(o=>o.id===target.orderId&&o.requests?.some(r=>r.id===target.requestId)))throw Error('No encontramos esta solicitud en tu perfil.');
           if(target.kind==='order'&&!(session.role==='usuario'?marketplace.buyerOrders():marketplace.sales().orders).some(o=>o.id===target.orderId))throw Error('No encontramos este pedido en tu perfil.');
           notificationStore.markRead(session,[event.id],data.events);renderNav();
+          if(target.kind==='welcome')return route(target.route);
           if(target.kind==='messages')return route(messageRoute(target.orderId,target.brandId));
           if(target.kind==='request'){requestFilterActor=messageActor();requestFilters={query:event.reference};selectedRequestId=target.requestId;return route('solicitudes');}
           if(target.kind==='order'){
@@ -1395,7 +1421,7 @@ document.addEventListener('submit',async e=>{
       if(['brand-form','edit-brand-form'].includes(form.id)) {
         const values=await brandEditorValues(form);
         if(!form.isConnected||(form.dataset.inline!=='true'&&!$('#modal').open)||session?.account.id!==actor||session?.role!=='emprendedor')return;
-        if(form.id==='brand-form'){const brand=marketplace.registerBrand(values,baseBrands);eventQueue.marca(brand);}
+        if(form.id==='brand-form'){const brand=marketplace.registerBrand(values,baseBrands);eventQueue.marca(brand);recordWelcome('marca',brand);void playNotificationSound('welcome');}
         else marketplace.updateBrand(form.dataset.id,values);
       }
       else if(form.id==='delete-brand-form')marketplace.deleteBrand(form.dataset.id,data.get('confirmation'));
@@ -1473,6 +1499,8 @@ document.addEventListener('submit',async e=>{
     state.cart=[];state.cartIntent=null;checkoutDraft={};refreshCatalog();persist();
     modal(confirmationPage({order,esc,money,icon}),'confirmation-dialog');
     $('#modal').dataset.orderId=order.id;
+    void playNotificationSound('purchase');
+    notify('¡Tu pedido quedó registrado! Puedes volver a verlo desde la campanita.');
 
   }
 });
@@ -1482,6 +1510,9 @@ window.visualViewport?.addEventListener('scroll',updateAssistantViewport);
 window.addEventListener('resize',updateAssistantViewport);
 window.addEventListener('hashchange',onRoute);
 window.addEventListener('storage', e => {
+  if(e.key?.startsWith(EXPERIENCE_PREFIX)){
+    if(session&&e.key===notificationExperience.key(session)){if(view==='notificaciones'&&!$('#modal').open)refreshNotifications();else renderNav();}return;
+  }
   if(e.key===BRAND_NEWS_KEY){
    const form=$('#news-editor-form');if(form){try{const current=brandNews.editor(form.dataset.id||null);if(current.record&&current.record.revision!==Number(form.dataset.revision))newsExternalChange(form);}catch(error){newsExternalChange(form,error.message);}return;}
    if(view==='novedades'){$('[data-news-updated]')?.removeAttribute('hidden');if(selectedNewsId)render();}
