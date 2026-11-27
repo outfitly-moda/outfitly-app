@@ -1,0 +1,29 @@
+.profile-page { max-width: 1180px; }
+.profile-demo-note { padding: 14px 18px; background: var(--accent-soft); color: var(--muted); font-size: 12px; line-height: 1.8; margin-bottom: 25px; }
+.profile-layout { display: grid; grid-template-columns: 1.25fr 1fr; gap: 25px; align-items: start; }
+.profile-panel { background: var(--surface); border: 1px solid var(--line); padding: 28px; margin-bottom: 22px; }
+.profile-panel h2 { font-size: 28px; }
+.profile-panel > p { color: var(--muted); font-size: 12px; line-height: 1.8; }
+.profile-fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px 16px; margin-top: 24px; }
+.profile-fields.single-column { grid-template-columns: 1fr; }
+.profile-field label { display: block; font-size: 12px; margin-bottom: 9px; }
+.profile-field input { width: 100%; min-height: 44px; border: 1px solid var(--control-border); padding: 10px 12px; background: var(--surface); color: var(--ink); font-size: 12px; border-radius: 3px; }
+.profile-field input[aria-invalid="true"] { border-color: var(--danger); }
+.profile-help { font-size: 10px !important; margin: 20px 0 0; }
+.profile-choices { border: none; padding: 0; margin: 24px 0 0; }
+.profile-choices legend { font-size: 12px; margin-bottom: 13px; }
+.profile-choices > div { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.profile-choices label { display: flex; align-items: center; gap: 8px; font-size: 12px; min-height: 30px; }
+.profile-choices input { width: 17px; height: 17px; accent-color: var(--brand); }
+.profile-save { display: flex; justify-content: space-between; align-items: center; gap: 20px; border-top: 1px solid var(--line); padding-top: 24px; }
+.profile-save p { font-size: 12px; color: var(--accent-strong); margin: 0; }
+#profile-error { scroll-margin-top: 25px; }
+@media (max-width: 760px) {
+  .profile-layout { grid-template-columns: 1fr; gap: 0; }
+  .profile-panel { padding: 23px; margin-bottom: 15px; }
+  .profile-fields { grid-template-columns: 1fr; gap: 17px; }
+  .profile-panel h2 { font-size: 26px; }
+  .profile-demo-note { font-size: 10px; }
+  .profile-save { flex-direction: column; align-items: stretch; gap: 15px; }
+  .profile-save p { text-align: center; font-size: 11px; }
+}

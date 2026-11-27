@@ -1,0 +1,24 @@
+.peru-location { border:0; padding:0; margin:18px 0; min-width:0; }
+.peru-location legend,.brand-groups legend { font-size:14px; font-weight:600; margin-bottom:10px; }
+.peru-country { font-size:12px; color:#69616d; margin:0 0 12px; }
+.peru-location-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.peru-location-grid label { display:flex; flex-direction:column; gap:8px; min-width:0; font-size:13px; }
+.brand-editor .peru-location-grid label { margin:0; }
+.peru-location select { width:100%; min-width:0; min-height:46px; padding:10px 12px; border:1px solid var(--control-border); border-radius:8px; background:white; font:inherit; color:var(--ink); }
+.peru-location select:disabled { background:#f7f5f6; color:#777; }
+.peru-location .rule-note { font-size:12px; line-height:1.6; margin:10px 0 0; }
+.brand-groups { border:0; padding:0; margin:20px 0; min-width:0; }
+.brand-groups>div { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0; }
+.brand-editor .brand-groups label { display:flex; flex-direction:row; align-items:center; gap:8px; margin:0; padding:12px 16px; border:1px solid #ddd5dc; border-radius:9px; cursor:pointer; }
+.brand-groups label:has(input:checked) { border-color:#742638; background:#fbf0f5; }
+.brand-editor .brand-groups input[type=checkbox] { width:17px; height:17px; min-height:17px; margin:0; accent-color:#742638; }
+.brand-groups label:focus-within,.peru-location select:focus-visible { outline:2px solid #742638; outline-offset:3px; }
+.delivery-blocks fieldset.peru-location { display:block; grid-column:1/-1; margin:0; padding:0; border:0; }
+.delivery-blocks .peru-location legend { font-size:14px; margin-bottom:10px; }
+.delivery-blocks>fieldset:nth-child(2)>label { grid-column:1/-1; }
+.profile-fields>.peru-location { grid-column:1/-1; margin:0; }
+@media(max-width:720px) {
+ .peru-location-grid { grid-template-columns:1fr; }
+ .brand-editor .brand-groups label { padding:11px 13px; font-size:13px; }
+ .peru-location { margin:15px 0; }
+}
