@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -20,6 +21,8 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      PAGES_ARTIFACT: outfitly-pages-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - name: Descargar código
         uses: actions/checkout@v6
@@ -28,7 +31,28 @@ jobs:
       - name: Preparar aplicación
         uses: actions/upload-pages-artifact@v4
         with:
+          name: ${{ env.PAGES_ARTIFACT }}
           path: original/dist
+      - name: Comprobar el paquete de esta publicación
+        uses: actions/github-script@v8
+        with:
+          script: |
+            for (let attempt = 0; attempt < 6; attempt++) {
+              const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+                ...context.repo,
+                run_id: context.runId,
+                per_page: 100
+              });
+              const artifacts = data.artifacts.filter(artifact =>
+                artifact.name === process.env.PAGES_ARTIFACT && !artifact.expired
+              );
+              if (artifacts.length === 1) return;
+              if (artifacts.length > 1) throw new Error('Hay paquetes duplicados para esta publicación.');
+              await new Promise(resolve => setTimeout(resolve, 5000));
+            }
+            throw new Error('GitHub todavía no permite consultar el paquete de esta publicación.');
       - name: Publicar aplicación
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
