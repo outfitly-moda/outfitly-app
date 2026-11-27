@@ -126,3 +126,16 @@
  .notifications-result-count{padding:4px 0 10px}
  .notification-row{padding-block:16px}
 }
+.header .public-access{grid-template-columns:auto auto auto}
+.header .public-access .public-notification-bell{width:auto;min-width:44px;min-height:44px;padding:8px 12px;gap:7px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:6px;color:var(--brand);font-size:12px;white-space:nowrap}
+.public-notification-bell .icon{width:21px;height:21px;flex:none}
+.notification-settings-dialog{width:640px;max-width:calc(100vw - 24px)}
+.notification-settings-content{padding:38px 30px 28px}
+.notification-settings-content>.eyebrow{color:var(--brand);font-size:11px;letter-spacing:1.2px;margin:0 32px 12px 0}
+.notification-settings-content>h2{font-size:28px;line-height:1.2;padding-right:26px;margin:0 0 12px}
+.notification-settings-content>p:not(.eyebrow){font-size:14px;line-height:1.6;color:var(--muted);margin:0 0 20px}
+.notification-settings-content .notification-sound-card{grid-template-columns:38px minmax(0,1fr);padding:18px;gap:12px;margin-bottom:18px}
+.notification-settings-content .notification-sound-actions{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.notification-settings-content .notification-sound-feedback{grid-column:1/-1}
+.notification-settings-content>.btn{min-height:44px;font-size:14px}
+@media(max-width:600px){.header .public-access .public-notification-bell{width:44px;padding:8px}.public-notification-bell>span{display:none}.notification-settings-content{padding:36px 18px 22px}.notification-settings-content>h2{font-size:25px}}

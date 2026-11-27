@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createNotificationExperience,createCuteSound} from '../dist/pedidos/avisos.js';
+import {notificationSoundControls,publicNotificationDialog,notificationResults} from '../dist/pedidos/notificaciones.js';
 import {createNotificationStore} from '../dist/pedidos/notificaciones-datos.js';
 const entrepreneur={account:{id:'merchant-one'},role:'emprendedor'};
 function fixture(){const db=new Map();const storage={getItem:key=>db.get(key)??null,setItem:(key,value)=>db.set(key,value)};return {db,storage,experience:createNotificationExperience(storage)};}
@@ -22,9 +23,22 @@ test('Activity and mute preferences belong only to the active account and profil
   for(const session of [{...entrepreneur,role:'usuario'},{...entrepreneur,account:{id:'merchant-two'}}]){
     assert.equal(experience.read(session).sound,true);assert.deepEqual(experience.read(session).activities,[]);
   }
-  assert.throws(()=>experience.record({...entrepreneur,role:'usuario'},'cuenta'));
+  assert.equal(experience.record({...entrepreneur,role:'usuario'},'cuenta'),true);
   assert.throws(()=>experience.record(entrepreneur,'marca',{id:'marca-other',name:'Otra',ownerId:'merchant-two'}));
   assert.equal(experience.read(entrepreneur).activities.length,1);
+});
+
+test('Visitors can mute before signup and new user accounts inherit the choice without losing their welcome notice',()=>{
+  const {experience,storage}=fixture();assert.equal(experience.sound(null),true);
+  experience.setSound(null,false);const reloaded=createNotificationExperience(storage);assert.equal(reloaded.sound(null),false);
+  const user={account:{id:'new-user'},role:'usuario'};assert.equal(reloaded.record(user,'cuenta'),true);
+  assert.equal(reloaded.sound(user),false);const [event]=reloaded.read(user).activities;
+  assert.equal(event.title,'¡Bienvenida a Outfitly!');assert.equal(event.target.route,'usuario');
+  reloaded.setSound(user,true);assert.equal(reloaded.sound(user),true);assert.equal(reloaded.sound(null),false);
+  const esc=value=>String(value??''),icon=()=>'';
+  assert.match(notificationResults({events:[event],read:{},esc,icon}),/Ir a mi espacio/);
+  assert.match(publicNotificationDialog({soundEnabled:false,icon}),/Activar sonido/);
+  assert.match(notificationSoundControls({soundEnabled:true,icon}),/Silenciar sonido/);
 });
 
 test('Failed writes and corrupt preferences preserve existing activity instead of claiming success',()=>{
@@ -44,6 +58,7 @@ test('Chimes resume suspended audio, remain short and quiet, disconnect and supp
   tones.forEach(t=>t.onended());assert.ok(tones.every(t=>t.disconnected));assert.ok(gains.every(g=>g.disconnected));
   assert.equal(await sound.play('purchase'),false);context.currentTime=3;assert.equal(await sound.play('welcome'),true);
   assert.notEqual(tones[0].frequency.values[0][0],tones[4].frequency.values[0][0]);
+  context.currentTime=5;assert.equal(await sound.play('favorite'),true);assert.equal(tones.length,10);
 });
 
 test('Unavailable or blocked browser audio does not interrupt successful account or purchase actions',async()=>{

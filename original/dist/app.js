@@ -9,9 +9,9 @@ let helpFilters={query:'',audience:'todas'},helpId=null;
 import { createBrandNewsStore,BRAND_NEWS_KEY } from './marcas/novedades-datos.js';
 import { newsPage,newsDetail,newsEditorPage,brandNewsSection } from './marcas/novedades.js';
 import { initializeNewsEditor,newsHasChanges,requestNewsLeave,finishNewsEdit,newsExternalChange } from './marcas/novedades-editor.js';
-import { notificationsPage,notificationResults } from './pedidos/notificaciones.js';
-import { createNotificationExperience,createCuteSound,EXPERIENCE_PREFIX } from './pedidos/avisos.js';
-import { createNotificationStore,NOTIFICATIONS_PREFIX,filterNotifications } from './pedidos/notificaciones-datos.js';
+import { notificationsPage,notificationResults,notificationSoundControls,publicNotificationDialog } from './pedidos/notificaciones.js?v=20261127-avisos2';
+import { createNotificationExperience,createCuteSound,EXPERIENCE_PREFIX,PUBLIC_SOUND_KEY } from './pedidos/avisos.js?v=20261127-avisos2';
+import { createNotificationStore,NOTIFICATIONS_PREFIX,filterNotifications } from './pedidos/notificaciones-datos.js?v=20261127-avisos2';
 import { productReviewsSection } from './usuario/valoracion.js';
 import { reviewLabels } from './pedidos/valoraciones-datos.js';
 import { messagesPage,messageRoute } from './pedidos/mensajes.js';
@@ -89,7 +89,7 @@ const marketplace = createMarketplace({ getSession: () => auth.getSession() });
 const notificationStore=createNotificationStore({getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)});
 const notificationExperience=createNotificationExperience({getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)});
 const notificationSound=createCuteSound();
-function soundEnabled(){try{return session?notificationExperience.read(session).sound:true;}catch{return false;}}
+function soundEnabled(){try{return notificationExperience.sound(session);}catch{return false;}}
 function primeNotificationSound(){if(soundEnabled())void notificationSound.unlock();}
 document.addEventListener('pointerdown',primeNotificationSound,{capture:true,passive:true});
 document.addEventListener('keydown',primeNotificationSound,{capture:true});
@@ -259,7 +259,7 @@ function renderNav() {
   const isUser = session?.role === 'usuario';
   document.body.classList.toggle('is-public', isPublic);
   $('#public-access').hidden = !!session;
-  $('#public-access').innerHTML = accessControls();
+  $('#public-access').innerHTML = `<button class="icon-button notification-bell public-notification-bell" data-action="public-notifications" title="Notificaciones y sonido" aria-label="Abrir notificaciones y sonido" aria-haspopup="dialog">${icon('bell')}<span>Notificaciones</span></button>`+accessControls();
   $('#account-controls').hidden = !session;
   let noticeCount=null;
   if(session)try{const data=notificationData();noticeCount=data.events.filter(e=>!Object.hasOwn(data.read,e.id)).length;}catch{}
@@ -711,13 +711,13 @@ async function submitAuth(form, data) {
   try {
     const values = { name: data.get('name'), email: data.get('email'), password: data.get('password'), ...(form.dataset.mode==='registro'?{confirmPassword:data.get('confirmPassword')}:{}) };
     session = await auth[form.dataset.mode === 'registro' ? 'register' : 'login'](values, form.dataset.role);
-    if (form.dataset.mode === 'registro') {eventQueue.cuenta();if(session.role==='emprendedor')recordWelcome('cuenta');}
+    if (form.dataset.mode === 'registro') {eventQueue.cuenta();recordWelcome('cuenta');}
     resetAccountContext();
     form.reset();
     if(form.dataset.intent && form.dataset.intent===draft?.id && session.role==='usuario') completeJourney();
     else route(sessionHome());
     notify(form.dataset.mode === 'registro' ? 'Tu cuenta está lista. ¡Te damos la bienvenida a Outfitly!' : 'Sesión iniciada. ¡Qué bueno verte de nuevo!');
-    if(form.dataset.mode==='registro'&&session.role==='emprendedor')void playNotificationSound('welcome');
+    if(form.dataset.mode==='registro')void playNotificationSound('welcome');
   } catch (error) {
     if (form.isConnected) showAuthError(form, error);
   } finally {
@@ -945,12 +945,15 @@ document.addEventListener('click', e => {
    render();if(action==='news-page'){$('#news-result-count')?.scrollIntoView({block:'start'});$('#news-result-count')?.focus({preventScroll:true});}return;
   }
   if(action==='apply-profile-preferences'){resetCreatorHistory();preferences=creatorDefaults(session?.account,state,{useProfile:true});currentLook=null;editingLookId=null;lookAccepted=false;render();$('#outfit-form select')?.focus({preventScroll:true});notify('Preferencias de Mi perfil aplicadas. Puedes ajustarlas antes de crear.');return;}
+  if(action==='public-notifications'){modal(publicNotificationDialog({soundEnabled:soundEnabled(),icon}),'notification-settings-dialog');return;}
   if(['toggle-notification-sound','test-notification-sound'].includes(action)){
-    if(!session)return;
     try{
       if(action==='toggle-notification-sound'){
         const enabled=notificationExperience.setSound(session,!soundEnabled());
-        refreshNotifications(enabled?'Sonido activado para tus compras y tu emprendimiento.':'Sonido silenciado. Seguirás recibiendo tus avisos.');
+        document.querySelectorAll('.notification-sound-card').forEach(card=>{card.outerHTML=notificationSoundControls({soundEnabled:enabled,icon});});
+        const hint=$('#notification-sound-feedback');
+        if(hint)hint.textContent=enabled?'Sonido activado para registros, favoritos y compras.':'Sonido silenciado. Tus avisos seguirán apareciendo.';
+        $('[data-action="toggle-notification-sound"]')?.focus({preventScroll:true});
       }else{
         void playNotificationSound('welcome').then(played=>{
           const hint=$('#notification-sound-feedback');
@@ -1166,7 +1169,7 @@ document.addEventListener('click', e => {
     if(commitAccount({...state,followedBrands:followed?state.followedBrands.filter(v=>v!==id):[...state.followedBrands,id]})){render();notify(followed?'Dejaste de seguir esta marca.':'Marca seguida. La encontrarás entre tus preferencias.');}return;
   }
   if(action==='favorites-tab'){favoritesTab=id==='outfits'?'outfits':'products';render();$('#favorites-'+favoritesTab+'-tab')?.focus();return;}
-  if(action==='favorite-look') {if(!requireUser())return;if(!state.looks.some(l=>l.id===id))return;const list=state.favoriteLooks.includes(id)?state.favoriteLooks.filter(v=>v!==id):[...state.favoriteLooks,id];if(commitAccount({...state,favoriteLooks:list}))render();return;}
+  if(action==='favorite-look') {if(!requireUser())return;if(!state.looks.some(l=>l.id===id))return;const list=state.favoriteLooks.includes(id)?state.favoriteLooks.filter(v=>v!==id):[...state.favoriteLooks,id];if(commitAccount({...state,favoriteLooks:list})){render();if(list.includes(id))void playNotificationSound('favorite');}return;}
   if(action==='rename-look') {if(!requireUser())return;const look=state.looks.find(l=>l.id===id);if(!look)return;modal(`<form id="rename-look-form" data-id="${esc(id)}"><h2 id="modal-title">Ponle nombre a tu outfit</h2><label>Nombre<input name="name" maxlength="80" required value="${esc(look.name||'Mi outfit')}"></label><p id="rename-error" class="form-error" role="alert"></p><button class="btn" type="submit">Guardar nombre</button></form>`,'rename-dialog');return;}
   if(action==='restore-look'){if(!requireUser())return;const look=state.deletedLooks[0];if(!look)return;if(state.looks.length>=30)return notify('Puedes guardar hasta 30 outfits.');if(commitAccount({...state,looks:[look,...state.looks],deletedLooks:state.deletedLooks.slice(1),favoriteLooks:look.wasFavorite?[...state.favoriteLooks,look.id]:state.favoriteLooks}))render();return;}
   if(action==='look-adjust') {const details=$('.creator-preferences');details.open=true;details.scrollIntoView({behavior:'smooth',block:'start'});details.querySelector('select')?.focus({preventScroll:true});return;}
@@ -1177,7 +1180,7 @@ document.addEventListener('click', e => {
     try{refreshCatalog();const choices=replacementOptions(products,currentLook.answers,currentLook.items.map(p=>p.id),id,currentLook.alternative===true);modal(`<section><p class="eyebrow">TU OUTFIT, A TU MANERA</p><h2 id="modal-title">Cambia esta prenda</h2><p>Opciones en tu talla y dentro del presupuesto total.</p><div class="replacement-grid">${choices.map(({product:p,result})=>`<article><div>${visual(p)}</div><h3>${esc(p.name)}</h3><p>${money(p.price)} · Outfit ${money(result.total)}</p><small>Talla ${esc(result.selectedSizes[p.id])}</small>${result.alternative?'<p>Otro estilo compatible</p>':''}<button class="btn secondary" data-action="look-replace" data-id="${esc(p.id)}" data-from="${esc(id)}">Elegir prenda</button></article>`).join('')||'<p>No hay reemplazos compatibles. Conservamos tu combinación.</p>'}</div></section>`,'replacement-dialog');}catch(error){notify(error.message);}return;
   }
   if(action==='look-replace'){try{refreshCatalog();rememberLook(currentLook,preferences.variant||0);currentLook=replaceFlowPiece(products,currentLook.answers,currentLook.items.map(p=>p.id),el.dataset.from,id,currentLook.alternative===true);lookAccepted=false;rememberLook(currentLook,preferences.variant||0);$('#modal').close();render();notify('Prenda cambiada. Se mantienen talla y presupuesto.');}catch(error){notify(error.message);}return;}
-  if(action==='detail-favorite'){if(!requireUser())return;const active=state.favorites.includes(id),snap={...state.favoriteSnapshots};if(!active)snap[id]=findProduct(id);if(commitAccount({...state,favorites:active?state.favorites.filter(v=>v!==id):[...state.favorites,id],favoriteSnapshots:snap})){el.setAttribute('aria-pressed',String(!active));el.textContent=active?'Guardar en favoritos':'Quitar de favoritos';}return;}
+  if(action==='detail-favorite'){if(!requireUser())return;const active=state.favorites.includes(id),snap={...state.favoriteSnapshots};if(!active)snap[id]=findProduct(id);if(commitAccount({...state,favorites:active?state.favorites.filter(v=>v!==id):[...state.favorites,id],favoriteSnapshots:snap})){el.setAttribute('aria-pressed',String(!active));el.textContent=active?'Guardar en favoritos':'Quitar de favoritos';if(!active)void playNotificationSound('favorite');}return;}
   if(action==='close-modal') return $('#modal').close();
   if(action==='look-previous'){if(!requireUser())return;try{refreshCatalog();if(catalogIssue)throw Error(catalogIssue);const previous=previousLook(lookHistory,products);lookHistory=previous.history;currentLook=previous.result;preferences={...preferences,...previous.result.answers,variant:previous.variant};lookAccepted=false;lookHistoryNotice=previous.notice;persistCreatorHistory();render();$('.outfit-history-notice')?.scrollIntoView({block:'center'});notify(previous.notice);}catch(error){notify('No pudimos recuperar esa propuesta. Conservamos la actual. '+error.message);}return;}
   if(['cart','checkout','favorite','regenerate','save-look','buy-look','delete-look','reuse-look','view-order','qty','remove-cart','download-order','order-contact','order-request','order-review'].includes(action) && !requireUser()) return;
@@ -1190,7 +1193,7 @@ document.addEventListener('click', e => {
   if(action==='checkout') return checkout();
   if(action==='favorite') {
     const active=state.favorites.includes(id),snap={...state.favoriteSnapshots};if(!active){const p=findProduct(id);if(!p)return;snap[id]=p;}
-    if(commitAccount({...state,favorites:active?state.favorites.filter(v=>v!==id):[...state.favorites,id],favoriteSnapshots:snap})){const scroll=window.scrollY;render();window.scrollTo(0,scroll);notify(active?'Prenda retirada de favoritos.':'Prenda guardada en favoritos.');}return;
+    if(commitAccount({...state,favorites:active?state.favorites.filter(v=>v!==id):[...state.favorites,id],favoriteSnapshots:snap})){const scroll=window.scrollY;render();window.scrollTo(0,scroll);notify(active?'Prenda retirada de favoritos.':'Prenda guardada en favoritos.');if(!active)void playNotificationSound('favorite');}return;
   }
   if(action==='filter') { filters.type=id; render(); }
   if(action==='clear-filters') { filters={...emptyFilters(),brand:view==='coleccion'?collectionBrandId:'all'};render(); }
@@ -1510,6 +1513,7 @@ window.visualViewport?.addEventListener('scroll',updateAssistantViewport);
 window.addEventListener('resize',updateAssistantViewport);
 window.addEventListener('hashchange',onRoute);
 window.addEventListener('storage', e => {
+  if(e.key===PUBLIC_SOUND_KEY){if(!session){const card=$('.notification-sound-card');if(card)card.outerHTML=notificationSoundControls({soundEnabled:soundEnabled(),icon});}return;}
   if(e.key?.startsWith(EXPERIENCE_PREFIX)){
     if(session&&e.key===notificationExperience.key(session)){if(view==='notificaciones'&&!$('#modal').open)refreshNotifications();else renderNav();}return;
   }

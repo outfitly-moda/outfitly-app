@@ -3,7 +3,7 @@ import { orderCode,stageLabel } from './seguimiento.js';
 import { requestTypes,requestLabel } from './solicitudes-datos.js';
 export const NOTIFICATIONS_PREFIX='outfitly-notifications-v1:';
 export const notificationLimit=300;
-export const notificationTypes={pedidos:'Pedidos',envios:'Envíos',pagos:'Pagos',solicitudes:'Solicitudes',mensajes:'Mensajes',valoraciones:'Valoraciones',cuenta:'Tu emprendimiento',marca:'Tu marca'};
+export const notificationTypes={pedidos:'Pedidos',envios:'Envíos',pagos:'Pagos',solicitudes:'Solicitudes',mensajes:'Mensajes',valoraciones:'Valoraciones',cuenta:'Tu cuenta',marca:'Tu marca'};
 const validDate=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));
 function actor(session){
  if(typeof session?.account?.id!=='string'||!/^[a-z0-9-]+$/.test(session.account.id)||!['usuario','emprendedor'].includes(session?.role))throw Error('Inicia sesión para consultar tus notificaciones.');
