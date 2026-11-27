@@ -1,0 +1,53 @@
+.catalog-demo-note { color: var(--accent-strong); background: var(--accent-soft); padding: 15px 18px; margin: 0 0 25px; font-size: 11px; line-height: 1.8; }
+.catalog-page .catalog-toolbar { display: grid; grid-template-columns: minmax(180px,1.4fr) minmax(130px,1fr) minmax(160px,1.1fr) minmax(120px,1fr) minmax(200px,1.2fr); gap: 12px; align-items: end; margin-bottom: 12px; }
+.catalog-page .search-field { width: 100%; min-width: 0; height: 44px; padding: 0 12px; gap: 8px; }
+.catalog-page .search-field input { width: 100%; min-width: 0; }
+.catalog-page .select-field { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.catalog-page .select-field select { min-width: 0; width: 100%; height: 44px; padding: 0 10px; }
+.catalog-results { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 10px 0 22px; }
+.catalog-results .result-count { margin: 0; }
+.card-source { color: var(--muted); font-size: 10px; line-height: 1.6; margin: 0 0 11px; }
+.product-card { display: flex; flex-direction: column; min-width: 0; }
+.product-meta { display: flex; flex-direction: column; flex: 1; }
+.product-meta h3 { min-height: 34px; }
+.product-meta .product-bottom { margin-top: auto; }
+.card-sizes { color: var(--accent-strong); font-size: 10px; line-height: 1.7; min-height: 34px; margin: 0 0 12px; }
+.size-unavailable { color: var(--muted); }
+.catalog-page .price-filter { border: 0; padding: 0; display: flex; gap: 8px; margin: 0; min-width: 0; }
+.price-filter legend { font-size: 13px; color: var(--muted); margin-bottom: 8px; padding: 0; }
+.price-filter label { display: flex; min-width: 0; flex: 1; }
+.price-input-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.price-filter input { width: 100%; min-width: 0; height: 44px; padding: 0 10px; background: var(--surface); border: 1px solid var(--control-border); font: inherit; }
+.price-filter input[aria-invalid=true] { border-color: var(--danger); }
+.catalog-page > #price-error { margin: 8px 0 12px; }
+.product-detail .detail-figure { margin: 0; background: var(--surface-muted); }
+.product-detail .detail-figure .detail-art { height: auto; padding: 0; aspect-ratio: 1; }
+.detail-figure .garment-photo { object-fit: cover; }
+.detail-figure figcaption { padding: 15px 20px; font-size: 10px; line-height: 1.8; color: var(--muted); }
+.source-price-note { font-size: 10px !important; color: var(--muted); }
+.detail-facts { display: grid; grid-template-columns: 72px 1fr; gap: 8px 15px; font-size: 11px; line-height: 1.7; margin: 18px 0; }
+.detail-facts dt { color: var(--muted); }
+.detail-facts dd { margin: 0; }
+.demo-specs { padding: 18px; margin: 22px 0; border: 1px solid var(--line); background: var(--accent-subtle); }
+.demo-specs h3 { font-size: 13px; margin-bottom: 7px; }
+.demo-specs p { font-size: 10px !important; line-height: 1.8; color: var(--muted); }
+.demo-specs ul { padding-left: 17px; margin: 0; font-size: 10px; line-height: 1.8; color: var(--muted); }
+.demo-stock { font-size: 11px !important; line-height: 1.7; color: var(--accent-strong); }
+@media (max-width: 1050px) {
+  .catalog-page .catalog-toolbar { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .catalog-page .search-field { grid-column: span 2; }
+}
+@media (max-width: 760px) {
+  .catalog-page .catalog-toolbar { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .catalog-page .search-field, .catalog-page .select-field:has(#style-filter), .catalog-page .price-filter { grid-column: 1 / -1; }
+  .catalog-page .select-field { flex-direction: column; align-items: stretch; gap: 6px; }
+  .catalog-page .select-field select { width: 100%; height: 44px; }
+  .catalog-demo-note { font-size: 10px; padding: 14px 16px; }
+  .card-source { font-size: 9px; }
+  .card-sizes { font-size: 9px; min-height: 45px; }
+  .catalog-results .text-link { font-size: 10px; }
+  .product-detail .detail-figure .detail-art { max-height: 320px; }
+  .product-detail .detail-figure .detail-art .garment-photo { object-fit: contain; }
+  .detail-figure figcaption { padding: 12px 20px; font-size: 9px; }
+  .brand-orbit { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; }
+}

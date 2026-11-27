@@ -1,0 +1,319 @@
+{
+  "validRows": 50,
+  "invalidRows": 0,
+  "errors": [],
+  "rows": [
+    {
+      "row": 2,
+      "id": "cat-9eb62d9f9f634e4fe441",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 3,
+      "id": "cat-757c0f8535e7f5fcfc5c",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 4,
+      "id": "cat-fb6a870a171fea889d8c",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 5,
+      "id": "cat-132bb6ff7bb23a4344fc",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 6,
+      "id": "cat-737b56a2e703bb640630",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 7,
+      "id": "cat-7abd98fa42c64041baac",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 8,
+      "id": "cat-9baddddf58917be63990",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 9,
+      "id": "cat-2bd66033e9e1f01e6260",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 10,
+      "id": "cat-f52cb51c489a6eca5fd2",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 11,
+      "id": "cat-a0b1e0aa958c69409d2d",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 12,
+      "id": "cat-a87dcf66bbb705442bf7",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 13,
+      "id": "cat-93f57d925120563a0a34",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 14,
+      "id": "cat-0dde6906f7813d803c6f",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 15,
+      "id": "cat-ce8c64c19d989a4de199",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 16,
+      "id": "cat-a7c73780f2ed8594f27b",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 17,
+      "id": "cat-0bedd923738e78ee1dda",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 18,
+      "id": "cat-cff64c9ed64c3a6d5426",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 19,
+      "id": "cat-129d1288b38e1e03aeb0",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 20,
+      "id": "cat-6d95e34db4f4dafabe35",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 21,
+      "id": "cat-3e1556fa4d861bad0ecd",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 22,
+      "id": "cat-4fd9772124277c9f6804",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 23,
+      "id": "cat-9e52ba0d30b5b46608a1",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 24,
+      "id": "cat-0496d02432b79b932c30",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 25,
+      "id": "cat-70a34aa3551a1de12686",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 26,
+      "id": "cat-51956c8677cabd3772e3",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 27,
+      "id": "cat-cd84a52d9d954fa3e30d",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 28,
+      "id": "cat-40df5a9a369eff31320e",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 29,
+      "id": "cat-a17ba4a9bb861cd9cce0",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 30,
+      "id": "cat-c05749456db83e79a0e0",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 31,
+      "id": "cat-bf3962886a767c26c8bb",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 32,
+      "id": "cat-a59ceecdd430e125e788",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 33,
+      "id": "cat-86ef69f5004996cc2d5f",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 34,
+      "id": "cat-e0b8ece1e3f09d849c49",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 35,
+      "id": "cat-42e10fed84d6d1154263",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 36,
+      "id": "cat-7d37f6bfdc184e45a3ef",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 37,
+      "id": "cat-7c51f6e00518ba93b3ac",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 38,
+      "id": "cat-ecf9a5bde819cd9228c5",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 39,
+      "id": "cat-60c0261bd0048f0fc49a",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 40,
+      "id": "cat-df216cd55bac6ae733bb",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 41,
+      "id": "cat-d35b05706497fda83990",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 42,
+      "id": "cat-78f46f1f0e82da11ac5f",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 43,
+      "id": "cat-9f5f98dc74d79e3f6053",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 44,
+      "id": "cat-ef149e0721325c979563",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 45,
+      "id": "cat-a03efa01c21ce458f962",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 46,
+      "id": "cat-3f0eccbef488c4e8c79d",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 47,
+      "id": "cat-c83445f699974b62a5ed",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 48,
+      "id": "cat-e7619b416b5cd21b9fea",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 49,
+      "id": "cat-2efde7fa11c56e8f3220",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 50,
+      "id": "cat-6fe97c0d306bb4c25082",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "row": 51,
+      "id": "cat-4ee287e0d1c74f56d3a1",
+      "valid": true,
+      "errors": []
+    }
+  ],
+  "sourceFile": "catalogo_outfitly_productos_precios.xlsx",
+  "sheet": "Productos",
+  "columns": [
+    "Tienda",
+    "Categoría",
+    "Estilo",
+    "Producto",
+    "Precio"
+  ],
+  "currency": "PEN",
+  "sourceSha256": "9c8a2c597eaa97629ac0147ed7c4cb32e81bde3c4f39b713eae95a197ec29005",
+  "sourcePriceTotal": 4411.0
+}

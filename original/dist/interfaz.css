@@ -1,0 +1,120 @@
+/* Interfaz actual: borgoña, marfil y rosa; tipografía y superficies más nítidas. */
+:root {
+  --sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Compatibilidad con componentes existentes que usaban la variable de títulos. */
+  --serif: var(--sans);
+}
+body { font-size: 15px; }
+body :is(h1, h2, h3) {
+  font-family: var(--sans); font-weight: 600; letter-spacing: -.025em; color: var(--ink);
+}
+.wordmark { font-family: Georgia, 'Times New Roman', serif; color: var(--brand); }
+body h1 { font-size: clamp(30px, 3vw, 40px); line-height: 1.18; }
+body h2 { line-height: 1.25; }
+body .eyebrow { letter-spacing: .09em; font-weight: 600; }
+.header nav { font-size: 14px; }
+.btn { font-size: 14px; font-weight: 600; letter-spacing: 0; border-radius: 8px; padding: 13px 20px; min-height: 46px; }
+.btn.secondary { border-color: var(--control-border); }
+.text-link { font-size: 13px; font-weight: 500; }
+body :is(.account-home > h1, .page-heading h1, .auth-story h1) {
+  font-family: var(--sans); font-weight: 600; letter-spacing: -.035em;
+  font-size: clamp(30px, 3vw, 36px); line-height: 1.2;
+}
+body .account-home > h1 { margin: 12px 0; }
+.account-home .account-intro { font-size: 15px; line-height: 1.65; margin-bottom: 26px; }
+body:not(.is-public) :is(.account-welcome, .brand-required) { background: var(--surface); }
+body:not(.is-public) .account-welcome { padding: 24px 28px; gap: 28px; }
+.welcome-copy { min-width: 0; flex: 1; }
+body .account-welcome h2 { font: 600 28px/1.2 var(--sans); letter-spacing: -.03em; margin: 10px 0; }
+body .user-home .welcome-copy h1 {
+  font: 600 clamp(30px, 3vw, 36px)/1.2 var(--sans);
+  letter-spacing: -.035em; margin: 10px 0 12px; overflow-wrap: anywhere;
+}
+body .user-home .account-welcome .eyebrow {
+  color: var(--muted); background: transparent;
+  font-size: 10px; letter-spacing: .08em; padding: 0; margin: 0;
+}
+.account-welcome .welcome-copy > p:not(.eyebrow) { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.welcome-outfit { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; width: 36%; max-width: 360px; flex-shrink: 0; }
+.welcome-outfit img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; }
+body:not(.is-public) .account-tile { border-color: var(--line); }
+body:not(.is-public) .account-tile:hover { background: var(--surface); border-color: var(--control-border); }
+body:not(.is-public) .account-tile > .icon { background: var(--accent-soft); color: var(--brand); width: 20px; height: 20px; padding: 9px; }
+body:not(.is-public) .account-tile h2 { font: 600 18px/1.3 var(--sans); letter-spacing: -.02em; margin: 16px 0 10px; }
+.account-home .account-tile p { font-size: 14px; line-height: 1.6; color: var(--muted); }
+.account-home .account-tile span { font-size: 13px; font-weight: 500; }
+.account-home .account-grid { gap: 16px; }
+body .section-heading h2 { font-size: 26px; font-weight: 600; }
+body .page-heading p:not(.eyebrow) { font-size: 15px; line-height: 1.6; }
+body .brand-required h2, body .profile-panel h2 { font-weight: 600; font-size: 26px; }
+body .brand-required p { font-size: 14px; }
+body :is(.account-dual h2, .merchant-empty h2, .saved-look h3) { font-family: var(--sans); font-weight: 600; letter-spacing: -.025em; }
+body .saved-look h2, body .saved-look h3 { font-size: 23px; }
+body .product-meta h3 { font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: -.01em; }
+body .product-bottom strong { font-size: 14px; font-weight: 600; }
+.card-source, .card-sizes { font-size: 12px; }
+.catalog-page .select-field, .price-filter label { font-size: 13px; }
+.profile-panel > p, .rule-note { font-size: 13px; line-height: 1.65; }
+body .preferences-panel h2, body .auth-card h2 { font-weight: 600; }
+body .local-banner h2, body .local-banner h2 em { color: var(--on-brand); }
+body .hero h1 { font: 600 clamp(40px, 4.5vw, 62px)/1.08 var(--sans); letter-spacing: -.045em; }
+.hero h1 em { font-style: normal; color: var(--brand); }
+body .about-intro h2, body .public-cta h2 { font-weight: 600; }
+.about-intro em, .public-cta em { font-style: normal; }
+.hero-sticker strong { font-style: normal; font-weight: 600; font-size: 26px; }
+.brand-card .brand-cover.has-logo { background: var(--surface); border-bottom: 1px solid var(--line); }
+.brand-logo { display: block; max-width: 78%; width: 220px; height: 110px; object-fit: contain; }
+.brand-card h2 { overflow-wrap: anywhere; }
+.brand-card { display: flex; flex-direction: column; }
+.brand-card > div:last-child { display: flex; flex-direction: column; flex: 1; }
+.brand-card p:not(.eyebrow) { flex: 1; }
+.brand-card .text-link { font-size: 13px; line-height: 1.4; gap: 8px; margin-top: 16px; align-self: flex-start; }
+.local-merchants-heading { margin-top: 42px; }
+.brand-orbit.has-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.brand-orbit.has-logos button {
+  width: 100%; height: auto; min-height: 126px; padding: 18px 12px;
+  border-radius: 10px; background: var(--surface); color: var(--ink); transform: none;
+}
+.brand-orbit.has-logos .brand-logo { width: 150px; height: 65px; max-width: 100%; }
+.brand-orbit.has-logos button > span { font-size: 12px; line-height: 1.3; letter-spacing: 0; }
+
+/* Logos originales del collage: ventanas proporcionales sin redibujar la imagen. */
+.brands-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.brand-cover.has-logo { overflow: hidden; }
+.brand-cover.has-logo > .brand-logo-crop,
+.brand-orbit.has-logos .brand-logo-crop {
+  display: block; position: relative; overflow: hidden; width: 100%;
+  aspect-ratio: var(--logo-ratio); max-width: calc(200px * var(--logo-ratio));
+  letter-spacing: normal; line-height: 0; flex-shrink: 0;
+}
+.brand-logo-crop > img {
+  display: block; position: absolute; width: var(--logo-width); height: auto;
+  max-width: none; left: var(--logo-left); top: var(--logo-top);
+}
+.brand-orbit.has-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.brand-orbit.has-logos button { padding: 0 0 12px; min-height: 0; overflow: hidden; }
+.brand-orbit.has-logos button > span:last-child { display: block; padding: 9px 4px 0; }
+.brand-orbit.has-logos button > .brand-logo-crop { padding: 0; }
+
+@media (max-width: 1050px) {
+  .brands-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .header nav { font-size: 13px; }
+  .welcome-outfit { width: 32%; }
+}
+@media (max-width: 760px) {
+  .brand-cover.has-logo > .brand-logo-crop { max-width: calc(155px * var(--logo-ratio)); }
+  body :is(.account-home > h1, .page-heading h1, .auth-story h1) { font-size: 30px; }
+  .user-home .account-intro { font-size: 14px; line-height: 1.65; }
+  body:not(.is-public) .account-welcome { padding: 22px; }
+  body .account-welcome h2 { font-size: 26px; }
+  .welcome-outfit { display: none; }
+  body:not(.is-public) .account-tile { padding: 22px; }
+  .account-home .account-tile p { font-size: 14px; }
+  .account-home .account-grid { gap: 12px; }
+  body .page-heading h1 { font-size: 30px; }
+  body .saved-look h2, body .saved-look h3 { font-size: 21px; }
+  body .product-meta h3 { font-size: 13px; }
+  body .hero h1 { font-size: 40px; }
+  .brand-cover.has-logo .brand-logo { height: 90px; }
+  .brand-orbit.has-logos { gap: 12px; }
+}

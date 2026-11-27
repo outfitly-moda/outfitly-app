@@ -1,0 +1,67 @@
+/* Final presentation adjustments, preserving Outfitly's existing visual identity. */
+.outfit-layout > *, .look-piece, .sale-order, .sale-order-heading > div,
+.managed-product > div, .profile-panel, .auth-card { min-width: 0; }
+.preferences-panel select, .outfit-size-fields input, .outfit-size-fields select {
+  min-width: 0;
+}
+.look-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.look-piece > span, .saved-look p, .managed-product p, .brand-card h2,
+.checkout-items p > span, .cart-item h3 { overflow-wrap: anywhere; }
+.saved-actions { flex-wrap: wrap; gap: 12px; }
+.sale-order { max-width: 100%; }
+.order-receipt > span { overflow-wrap: anywhere; }
+.sales-table-wrap:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
+
+/* Keep navigation available throughout the header's compact breakpoint. */
+@media (max-width: 860px) {
+  .mobile-nav { display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+    background: var(--nav-background); backdrop-filter: blur(12px); border-top: 1px solid var(--line);
+    justify-content: space-around; padding: 11px 8px max(11px, env(safe-area-inset-bottom)); }
+  .mobile-nav a { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 5px;
+    color: var(--muted); font-size: 10px; min-width: 0; min-height: 44px; text-align: center; }
+  .mobile-nav a span { max-width: 74px; line-height: 1.25; }
+  .mobile-nav .icon { width: 21px; height: 21px; }
+  .mobile-nav a.active { color: var(--brand); }
+  .mobile-nav a.active .icon { stroke-width: 2; }
+  body:not(.is-public) footer { padding-bottom: 110px; }
+  body:not(.is-public) .toast { bottom: 90px; }
+  .header:has(#demo-actions:not([hidden])) { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 8px; padding-left: 16px; padding-right: 16px; }
+  .header:has(#demo-actions:not([hidden])) .wordmark { justify-self: start; }
+  .header:has(#demo-actions:not([hidden])) #demo-actions { justify-self: center; gap: 2px; }
+  .header:has(#demo-actions:not([hidden])) #demo-actions .icon-button { width: 44px; height: 44px; }
+  .header:has(#demo-actions:not([hidden])) .account-controls { justify-self: end; }
+}
+
+@media (max-width: 760px) {
+  .section-heading { flex-wrap: wrap; }
+  .section-heading > div, .section-heading h2 { min-width: 0; }
+  .outfit-layout, .profile-layout { grid-template-columns: minmax(0, 1fr); }
+  .access-button { min-height: 44px; font-size: 11px; }
+  .product-open, .favorite-toggle, .saved-actions > button, .text-link,
+  .modal-close { min-width: 44px; min-height: 44px; }
+  .favorite-toggle { width: 44px; height: 44px; }
+  .quick-add { min-width: 44px; min-height: 44px; }
+  .saved-actions > .text-link { padding: 8px 0; }
+  .look-actions .btn { min-height: 44px; flex-basis: 100%; }
+  .preferences-panel > label, .outfit-size-fields label, .piece-panel > label,
+  .checkout-panel > label, .product-detail form > label { font-size: 12px; }
+  .preferences-panel select, .outfit-size-fields input, .outfit-size-fields select,
+  .size-questions select, .budget-question input, .auth-card input,
+  .profile-field input, .merchant-form input:not([type=checkbox]),
+  .merchant-form select, .merchant-form textarea, .piece-panel input:not([type=checkbox]):not([type=color]),
+  .piece-panel select, .checkout-panel input:not([type=radio]), .checkout-panel select,
+  .product-detail select, .price-filter input, .search-field input,
+  .catalog-page .select-field select { font-size: 16px; min-height: 44px; }
+  .payment-options .radio-card, .checkbox-list label, .profile-choices label,
+  .outfit-buy-check { min-height: 44px; }
+  .cart-item { grid-template-columns: 48px minmax(0, 1fr) auto; }
+  .cart-item > div { min-width: 0; }
+  .cart-art { height: 75px; }
+  .quantity { width: 132px; height: 44px; max-width: 100%; }
+  .quantity button { width: 44px; min-width: 36px; height: 42px; }
+  .quantity span { min-width: 20px; }
+  .cart-price { height: auto; gap: 12px; }
+  .cart-price .icon-button { width: 44px; height: 44px; }
+  .order-detail .sales-table-wrap, .sale-order .sales-table-wrap { margin: 16px 0; }
+  .sales-table-wrap table { min-width: 440px; }
+}

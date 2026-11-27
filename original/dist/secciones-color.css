@@ -1,0 +1,84 @@
+/* Áreas privadas: superficies claras y acentos discretos de la paleta. */
+body:not(.is-public) .account-tile {
+  background: var(--surface);
+  border-color: var(--line);
+  border-radius: 10px;
+  box-shadow: none;
+  transition: background .15s, border-color .15s;
+}
+body:not(.is-public) .account-tile:hover {
+  background: var(--accent-subtle);
+  border-color: var(--control-border);
+}
+body:not(.is-public) .account-tile > .icon {
+  width: 22px; height: 22px; padding: 9px;
+  box-sizing: content-box; border-radius: 50%;
+  background: var(--accent-subtle); color: var(--accent-strong);
+}
+body:not(.is-public) .account-tile h2 { font-size: 24px; }
+body:not(.is-public) :is(.account-welcome, .brand-required) {
+  background: linear-gradient(110deg, var(--surface) 35%, var(--accent-subtle));
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: none;
+}
+body:not(.is-public) .account-welcome { padding: 28px; }
+body:not(.is-public) .account-welcome h2 { font-size: 32px; }
+
+body:not(.is-public) .page-heading {
+  border-bottom: 1px solid var(--line); padding-bottom: 22px;
+}
+body:not(.is-public) :is(.preferences-panel, .profile-panel, .merchant-form,
+.saved-look, .managed-product, .order-detail, .sale-order) {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: none;
+}
+body:not(.is-public) dialog .merchant-form { border: 0; }
+body:not(.is-public) .catalog-page .catalog-toolbar {
+  background: var(--surface); padding: 16px;
+  border: 1px solid var(--line); border-radius: 8px;
+}
+body:not(.is-public) .price-filter { background: transparent; padding: 0; }
+body:not(.is-public) .product-meta { background: transparent; padding: 14px 1px 0; }
+
+
+
+
+body:not(.is-public) :is(.empty-state, .merchant-empty) {
+  background: var(--accent-subtle); border-radius: 8px;
+}
+body:not(.is-public) .merchant-empty { padding: 28px; }
+body:not(.is-public) .merchant-compose > summary {
+  background: var(--surface); border-color: var(--line); border-radius: 8px;
+}
+body:not(.is-public) .sales-summary > div {
+  background: var(--surface); color: var(--brand);
+  border: 1px solid var(--line); border-radius: 8px;
+}
+body:not(.is-public) .sales-summary span { color: var(--muted); }
+body:not(.is-public) .sales-summary strong { color: var(--brand); }
+body:not(.is-public) .sales-table-wrap thead { background: var(--accent-subtle); color: var(--brand); }
+body:not(.is-public) .sales-table-wrap tbody tr:nth-child(even) { background: var(--canvas); }
+body:not(.is-public) .order-detail-totals { background: transparent; padding: 0; }
+body:not(.is-public) :is(.demo-specs, .payment-options, .checkout-items) { background: var(--accent-subtle); }
+body:not(.is-public) .checkout-items { padding: 15px; }
+body:not(.is-public) .order-receipt {
+  background: var(--accent-subtle); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px;
+}
+body:not(.is-public) .order-receipt > :is(h2, strong) { color: var(--brand); }
+
+@media (min-width: 1051px) {
+  body:not(.is-public) .user-home .account-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  body:not(.is-public) .user-home .account-tile { padding: 22px; }
+}
+@media (max-width: 760px) {
+  body:not(.is-public) .account-welcome { padding: 24px; }
+  body:not(.is-public) .catalog-page .catalog-toolbar { padding: 16px; }
+  body:not(.is-public) .merchant-empty { padding: 22px; }
+  
+  
+  
+}

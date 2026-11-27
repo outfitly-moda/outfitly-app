@@ -1,0 +1,102 @@
+.registration-page { padding-top:28px; max-width:1260px; }
+.registration-page .page-heading { margin-bottom:22px; padding-bottom:20px; gap:20px; }
+.registration-page .page-heading h1 { font-size:34px; margin:7px 0 0; }
+.registration-page .page-heading .eyebrow { font-size:10px; margin-bottom:8px; }
+.registration-page .merchant-subtitle { font-size:14px; }
+.registration-status { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:12px; margin-bottom:14px; }
+.registration-status p { color:var(--muted); margin:0; }
+.registration-mode { background:var(--accent-soft); color:var(--brand); border-radius:6px; padding:7px 10px; flex-shrink:0; }
+.registration-nav { display:flex; gap:22px; padding:0 0 18px; margin:0 0 28px; border-bottom:1px solid var(--line); font-size:12px; flex-wrap:wrap; }
+.registration-nav a { text-decoration:none; color:var(--muted); }
+.registration-nav a:hover { color:var(--brand); }
+.registration-v2 .publication-layout { grid-template-columns:minmax(0,1fr) 300px; gap:40px; }
+.registration-v2 .editor-section h2 { display:flex; align-items:center; gap:12px; font-size:18px; scroll-margin-top:110px; margin:0 0 14px; }
+.registration-v2 .editor-section h2>span { color:var(--brand); background:var(--accent-soft); padding:7px; border-radius:6px; font-size:11px; }
+.registration-v2 .editor-section { margin-bottom:25px; padding-bottom:24px; }
+.registration-v2 .editor-section label { margin:12px 0; font-size:12px; gap:7px; }
+.registration-v2 .editor-section label small { color:var(--muted); font-size:11px; }
+.registration-v2 .rule-note { font-size:12px; line-height:1.7; margin:8px 0 12px; }
+.registration-v2 .merchant-fields { gap:0 18px; }
+.registration-v2 textarea { resize:vertical; }
+.registration-v2 .registration-color-row { padding:13px 15px; border:1px solid var(--line); border-radius:9px; margin-top:14px; }
+.registration-v2 .registration-color-row legend { font-weight:600; color:var(--brand); padding:0 7px; margin:0; font-size:12px; overflow-wrap:anywhere; }
+.registration-color-row>div { display:grid; grid-template-columns:repeat(auto-fit,minmax(65px,1fr)); gap:12px; }
+.registration-v2 .registration-color-row label { margin:0; text-align:center; color:var(--muted); }
+.registration-v2 .registration-color-row input { text-align:center; padding:9px 5px; }
+.registration-stock-empty { padding:20px; background:var(--accent-subtle); color:var(--muted); border-radius:8px; font-size:12px; }
+.registration-stock-total { color:var(--brand); font-size:12px; margin:14px 0 0; }
+.registration-v2 .occasion-chips { gap:9px; }
+.registration-v2 .occasion-chips label { flex-direction:row; margin:0; position:relative; }
+.registration-v2 .occasion-chips input { width:16px; height:16px; position:absolute; left:11px; top:13px; margin:0; }
+.occasion-chips span { padding:11px 12px 11px 35px; border:1px solid var(--line); border-radius:8px; font-size:12px; }
+.occasion-chips input:checked+span { border-color:var(--brand); background:var(--accent-soft); color:var(--brand); }
+.occasion-chips input:focus-visible+span { outline:2px solid var(--brand); outline-offset:3px; }
+.registration-photos { display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:12px; }
+.registration-photo { min-width:0; position:relative; border:1px solid var(--line); border-radius:9px; overflow:hidden; }
+.registration-photo>img { width:100%; aspect-ratio:1; object-fit:contain; background:var(--accent-subtle); display:block; }
+.registration-photo>span { position:absolute; top:7px; left:7px; padding:4px 7px; border-radius:5px; background:var(--surface); color:var(--brand); font-size:10px; }
+.registration-photo>div { display:flex; justify-content:space-evenly; flex-wrap:wrap; gap:4px; padding:5px; }
+.registration-photo button { font-size:10px; color:var(--brand); padding:7px 3px; min-height:32px; }
+.registration-v2 .registration-upload { padding:17px; border:1px dashed var(--control-border); border-radius:9px; color:var(--brand); background:var(--accent-subtle); flex-direction:row; flex-wrap:wrap; align-items:center; gap:10px; margin-top:16px; }
+.registration-upload .icon { width:19px; height:19px; }
+.registration-upload input { flex-basis:100%; background:var(--surface); }
+.registration-references { margin-top:18px; font-size:12px; }
+.registration-references summary { color:var(--muted); cursor:pointer; padding:10px 0; }
+.registration-references>div { display:flex; align-items:end; gap:10px; }
+.registration-references label { flex:1; min-width:0; }
+.registration-references .btn { padding:10px 12px; min-height:46px; margin-bottom:12px; font-size:11px; }
+.registration-v2 .publication-preview { top:110px; padding:18px; }
+.registration-v2 .publication-preview> .eyebrow { font-size:10px; margin-bottom:14px; }
+.registration-v2 .publication-preview-copy { padding-top:18px; }
+.registration-v2 .publication-preview-copy .eyebrow { font-size:10px; }
+.registration-v2 .publication-preview-copy strong { color:var(--brand); font-size:22px; }
+.registration-preview-gallery { display:flex; gap:6px; margin-top:10px; }
+.registration-preview-gallery button { padding:2px; width:42px; height:42px; border:1px solid var(--line); border-radius:5px; overflow:hidden; }
+.registration-preview-gallery button[aria-pressed=true] { border-color:var(--brand); }
+.registration-preview-gallery img { width:100%; height:100%; object-fit:contain; }
+.registration-preview-occasions { display:flex; flex-wrap:wrap; gap:5px; }
+.registration-preview-occasions span { background:var(--accent-soft); color:var(--brand); font-size:10px; padding:5px 7px; border-radius:5px; }
+.registration-v2 .registration-footer { border-top:0; padding-top:0; }
+.registration-save { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:20px; border:1px solid var(--line); border-radius:10px; background:var(--accent-subtle); }
+.registration-save strong { font-size:14px; }
+.registration-save .rule-note { margin:5px 0 0; }
+.registration-save .publication-actions { flex-shrink:0; gap:10px; }
+.registration-save .btn { min-height:46px; font-size:12px; padding:12px 18px; }
+.registration-cancel { font-size:12px; margin-top:18px; display:inline-block; }
+.registration-v2 .form-error:empty { display:none; }
+.registration-v2 [aria-invalid=true] { border-color:var(--danger); outline:1px solid var(--danger); }
+.product-variant-colors { display:flex; gap:8px; flex-wrap:wrap; }
+.product-variant-colors .color-choice { padding:8px 12px; border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+.product-variant-colors .color-choice:has(input:checked) { background:var(--accent-soft); border-color:var(--brand); }
+.detail-description { color:var(--muted); font-size:13px; line-height:1.7; }
+dialog .registration-v2 .publication-layout { grid-template-columns:minmax(0,1fr) 240px; gap:25px; }
+@media(max-width:1000px) { .registration-save { align-items:start; flex-direction:column; } .registration-v2 .publication-layout { gap:25px; grid-template-columns:minmax(0,1fr) 260px; } }
+@media(max-width:760px) {
+ .registration-page { padding-top:20px; }
+ .registration-page .page-heading { align-items:start; flex-direction:column; gap:12px; margin-bottom:18px; }
+ .registration-page .page-heading h1 { font-size:28px; }
+ .registration-status { flex-wrap:wrap; gap:9px; font-size:11px; }
+ .registration-nav { gap:12px 18px; margin-bottom:22px; font-size:11px; }
+ .registration-v2 .publication-layout,dialog .registration-v2 .publication-layout { grid-template-columns:minmax(0,1fr); gap:20px; }
+ .registration-v2 .editor-section h2 { font-size:17px; scroll-margin-top:85px; gap:9px; }
+ .registration-v2 .merchant-fields { grid-template-columns:minmax(0,1fr); }
+ .registration-v2 .publication-preview { position:static; max-width:none; margin:0 0 24px; }
+ .registration-v2 .publication-preview-art { max-width:240px; margin:auto; }
+ .registration-v2 .publication-preview-copy { padding-top:12px; }
+ .registration-save { padding:16px; gap:15px; }
+ .registration-save .publication-actions { width:100%; flex-direction:column-reverse; gap:9px; }
+ .registration-save .btn { width:100%; }
+ .registration-references>div { flex-direction:column; align-items:stretch; gap:0; }
+ .registration-references .btn { align-self:start; }
+ .registration-photos { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .registration-photo button { min-height:40px; font-size:11px; }
+ .registration-color-row>div { grid-template-columns:repeat(auto-fit,minmax(64px,1fr)); gap:10px; }
+ .registration-v2 .registration-color-row { padding:12px; }
+}
+
+.registration-leave { padding:18px; margin-bottom:20px; background:var(--accent-subtle); border:1px solid var(--brand); border-radius:9px; font-size:13px; }
+.registration-leave p { color:var(--muted); font-size:12px; margin:8px 0 14px; }
+.registration-leave>div { display:flex; gap:12px; flex-wrap:wrap; }
+.registration-leave .btn { font-size:12px; padding:10px 14px; }
+
+.registration-v2 .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }

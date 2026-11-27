@@ -1,0 +1,160 @@
+/* Portada pública, 20/10/2026. Alcance local: no cambia las pantallas con sesión. */
+.public-home { --home-header-size: 92px; --home-benefits-size: 120px; }
+.public-home .hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: center;
+  min-height: min(720px, calc(100svh - var(--home-header-size) - var(--home-benefits-size)));
+  max-width: 1680px; margin: 0 auto; padding: 0;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.public-home .hero-copy {
+  position: relative; z-index: 2; align-self: center;
+  width: 58%; padding: 62px 0 56px max(5%, calc((100% - 1320px) / 2));
+}
+.public-home .hero-copy .eyebrow {
+  display: block; color: var(--brand); font-size: 11px;
+  letter-spacing: .14em; margin: 0 0 28px;
+}
+body .public-home .hero h1 {
+  font: 650 clamp(46px, 4.6vw, 72px)/1.055 var(--sans);
+  letter-spacing: -.05em; margin: 0 0 28px; color: var(--ink);
+}
+.public-home .hero h1 :is(span, em) { display: block; }
+.public-home .hero h1 em { color: var(--brand); font-style: normal; font-weight: inherit; }
+body .public-home .hero-copy > .hero-description {
+  max-width: 550px; padding-right: 18px; margin: 0 0 30px;
+  font-size: clamp(16px, 1.25vw, 19px); line-height: 1.7; color: var(--muted);
+}
+.public-home .hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; }
+.public-home .hero-buttons .btn {
+  min-height: 58px; min-width: 220px; padding: 17px 25px; font-size: 16px;
+  font-weight: 600; border: 1px solid var(--brand); border-radius: 8px;
+}
+.public-home .hero-buttons .hero-primary { background: var(--brand); color: #fff; }
+.public-home .hero-buttons .hero-primary:hover { background: var(--brand-hover); }
+.public-home .hero-buttons .hero-entrepreneur { color: var(--brand); background: #ffffffeb; }
+.public-home .hero-buttons .hero-entrepreneur:hover { background: var(--accent-soft); }
+.public-home .hero-copy > .hero-connection {
+  font-size: 12px; color: var(--muted); margin: 18px 0 0; line-height: 1.6;
+}
+.public-home .hero-image {
+  position: absolute; inset: 0; z-index: 0; margin: 0; min-height: 0;
+  border-radius: 0; background: var(--accent-soft);
+}
+.public-home .hero-image::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, #fff 0%, #fffffff5 27%, #ffffffb0 42%, #ffffff00 60%);
+}
+.public-home .hero-image > img {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 25%;
+}
+.public-home .value-strip {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1320px; min-height: var(--home-benefits-size); margin: 0 auto; padding: 20px 24px;
+  gap: 26px; border-bottom: 1px solid var(--line); background: var(--surface);
+}
+.public-home .value-strip > div {
+  display: flex; align-items: flex-start; gap: 17px; padding: 4px 18px 4px 0;
+}
+.public-home .value-strip > div + div { border-left: 1px solid var(--line); padding-left: 26px; }
+.public-home .value-strip .icon { width: 28px; height: 28px; color: var(--brand); margin-top: 1px; }
+.public-home .value-strip strong { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+.public-home .value-strip p { font-size: 12px; line-height: 1.65; color: var(--muted); margin: 7px 0 0; }
+.is-public .access-button { min-height: 44px; font-size: 13px; border-radius: 6px; padding: 11px 18px; }
+.is-public .header nav { font-size: 14px; }
+
+@media (max-width: 1100px) and (min-width: 761px) {
+  .public-home .hero-copy { width: 59%; padding-left: 5%; }
+  body .public-home .hero-copy > .hero-description { max-width: 450px; font-size: 16px; }
+  .public-home .hero-buttons .btn { min-width: 0; padding: 15px 19px; font-size: 14px; }
+  .public-home .value-strip { padding: 25px 5%; gap: 18px; }
+  .public-home .value-strip > div { padding-right: 0; gap: 12px; }
+  .public-home .value-strip > div + div { padding-left: 18px; }
+}
+@media (max-width: 760px) {
+  .public-home .hero {
+    display: flex; flex-direction: column; min-height: 0;
+    margin: 0; max-width: none; align-items: stretch;
+  }
+  .public-home .hero-copy { width: 100%; padding: 34px 6% 24px; }
+  .public-home .hero-copy .eyebrow { font-size: 9px; letter-spacing: .11em; margin-bottom: 20px; }
+  body .public-home .hero h1 { font-size: clamp(37px, 9.8vw, 58px); margin-bottom: 19px; line-height: 1.06; }
+  body .public-home .hero-copy > .hero-description {
+    font-size: 14px; line-height: 1.7; max-width: 560px; padding: 0; margin-bottom: 23px;
+  }
+  .public-home .hero-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .public-home .hero-buttons .btn { width: 100%; min-width: 0; padding: 13px 8px; font-size: 12px; min-height: 50px; }
+  .public-home .hero-copy > .hero-connection { font-size: 11px; margin-top: 14px; }
+  .public-home .hero-image {
+    position: relative; inset: auto; width: 100%; height: clamp(300px, 75vw, 450px);
+    margin: 0; flex: none; overflow: hidden;
+  }
+  .public-home .hero-image > img { width: 185%; max-width: none; left: auto; right: 0; object-position: right top; }
+  .public-home .hero-image::after { background: linear-gradient(180deg, #fff 0%, #ffffff00 18%); }
+  .public-home .value-strip { margin: 0 6%; padding: 22px 0; grid-template-columns: 1fr; gap: 16px; }
+  .public-home .value-strip > div, .public-home .value-strip > div + div { padding: 0; border: 0; gap: 15px; }
+  .public-home .value-strip strong { font-size: 13px; }
+  .public-home .value-strip p { margin-top: 4px; font-size: 12px; }
+  .public-home .value-strip .icon { width: 24px; height: 24px; }
+  .is-public .access-button { font-size: 11px; min-height: 42px; padding: 10px 12px; }
+}
+@media (max-width: 359px) {
+  .public-home .hero-buttons { grid-template-columns: 1fr; }
+  .public-home .hero-buttons .btn { font-size: 13px; }
+  .is-public .access-button { padding: 10px 8px; font-size: 10px; }
+}
+@media (max-width: 359px) and (max-height: 700px) {
+  .public-home .hero-copy { padding-top: 26px; padding-bottom: 20px; }
+  .public-home .hero-copy .eyebrow { margin-bottom: 16px; }
+  body .public-home .hero h1 { font-size: 32px; margin-bottom: 16px; }
+  body .public-home .hero-copy > .hero-description { font-size: 13px; line-height: 1.65; margin-bottom: 18px; }
+  .public-home .hero-buttons { gap: 8px; }
+  .public-home .hero-buttons .btn { min-height: 48px; }
+}
+
+/* Se reserva espacio para cabecera y los tres beneficios en la primera pantalla.
+   min-height permite crecer al contenido si el usuario amplía el tamaño del texto. */
+@media (min-width: 761px) and (max-height: 820px) {
+  .public-home { --home-header-size: 76px; --home-benefits-size: 100px; }
+  .is-public:has(.public-home) .header { height: 76px; }
+  .public-home .hero-copy { padding-top: clamp(12px, 3svh, 24px); padding-bottom: clamp(12px, 3svh, 24px); }
+  .public-home .hero-copy .eyebrow { margin-bottom: 12px; }
+  body .public-home .hero h1 {
+    font-size: clamp(36px, min(4.6vw, 6.8svh), 62px); margin-bottom: 16px;
+  }
+  body .public-home .hero-copy > .hero-description {
+    font-size: 15px; line-height: 1.55; margin-bottom: 16px;
+  }
+  .public-home .hero-buttons .btn {
+    min-height: 52px; min-width: clamp(160px, 15vw, 210px);
+    padding: 14px 20px; font-size: 14px;
+  }
+  .public-home .hero-copy > .hero-connection { display: none; }
+  .public-home .hero-image > img { object-position: center top; }
+  .public-home .value-strip { padding-top: 16px; padding-bottom: 16px; gap: 22px; }
+  .public-home .value-strip > div { padding-top: 0; padding-bottom: 0; gap: 14px; }
+  .public-home .value-strip strong { font-size: 13px; line-height: 1.4; }
+  .public-home .value-strip p { font-size: 11.5px; line-height: 1.5; margin-top: 5px; }
+}
+@media (min-width: 761px) and (max-height: 560px) {
+  .public-home { --home-header-size: 68px; --home-benefits-size: 88px; }
+  .is-public:has(.public-home) .header { height: 68px; }
+  .public-home .hero-copy { padding-top: 10px; padding-bottom: 10px; }
+  .public-home .hero-copy .eyebrow { font-size: 10px; margin-bottom: 10px; }
+  body .public-home .hero h1 { font-size: clamp(32px, min(4.5vw, 6svh), 42px); margin-bottom: 12px; }
+  body .public-home .hero-copy > .hero-description { font-size: 14px; line-height: 1.5; margin-bottom: 14px; }
+  .public-home .hero-buttons .btn { min-height: 48px; padding: 12px 18px; font-size: 13px; }
+  .public-home .value-strip { padding-top: 8px; padding-bottom: 8px; gap: 14px; }
+  .public-home .value-strip > div { gap: 10px; padding-right: 0; }
+  .public-home .value-strip > div + div { padding-left: 12px; }
+  .public-home .value-strip .icon { width: 22px; height: 22px; }
+  .public-home .value-strip strong { font-size: 12px; }
+  .public-home .value-strip p { font-size: 11px; line-height: 1.4; margin-top: 3px; }
+}
+@media (min-width: 761px) and (max-height: 520px) {
+  .public-home .hero-copy { padding-top: 8px; padding-bottom: 8px; }
+  .public-home .hero-copy .eyebrow { display: none; }
+  body .public-home .hero h1 { font-size: clamp(30px, min(4.5vw, 6svh), 32px); margin-bottom: 10px; }
+  body .public-home .hero-copy > .hero-description { line-height: 1.45; margin-bottom: 12px; }
+}

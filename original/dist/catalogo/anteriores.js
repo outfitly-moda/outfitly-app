@@ -1,0 +1,19 @@
+// Catálogo anterior conservado para favoritos, carritos y outfits existentes.
+export const previousProducts = [
+  { id: 'p1', name: 'Camisa de lino natural', brand: 'artemisa', type: 'top', shape: 'shirt', color: '#ddd1bc', price: 89.9, sizes: ['S','M','L'], styles: ['minimalista','elegante'], occasions: ['casual','trabajo','universidad'], tag: 'Más combinable' },
+  { id: 'p2', name: 'Jean recto índigo', brand: 'marea', type: 'bottom', shape: 'pants', color: '#678392', price: 119.9, sizes: ['26','28','30','32'], styles: ['urbano','minimalista'], occasions: ['casual','universidad','noche'] },
+  { id: 'p3', name: 'Blazer oliva', brand: 'lila', type: 'top', shape: 'blazer', color: '#687254', price: 159.9, sizes: ['S','M','L'], styles: ['elegante','minimalista'], occasions: ['trabajo','noche'], tag: 'Favorito local' },
+  { id: 'p4', name: 'Bolso diario caramelo', brand: 'vale', type: 'bag', shape: 'bag', color: '#ad7850', price: 79.9, sizes: ['Única'], styles: ['minimalista','elegante','urbano'], occasions: ['casual','trabajo','universidad','noche'] },
+  { id: 'p5', name: 'Polo esencial marfil', brand: 'artemisa', type: 'top', shape: 'tee', color: '#e8e3d4', price: 49.9, sizes: ['S','M','L','XL'], styles: ['minimalista','urbano'], occasions: ['casual','universidad'], tag: 'Esencial' },
+  { id: 'p6', name: 'Pantalón sastre arena', brand: 'lila', type: 'bottom', shape: 'pants', color: '#baab91', price: 129.9, sizes: ['S','M','L'], styles: ['elegante','minimalista'], occasions: ['trabajo','casual','noche'] },
+  { id: 'p7', name: 'Zapatillas urbanas', brand: 'marea', type: 'shoes', shape: 'sneakers', color: '#e6e2d8', price: 139.9, sizes: ['36','37','38','39','40'], styles: ['urbano','minimalista'], occasions: ['casual','universidad'] },
+  { id: 'p8', name: 'Aros Sol dorados', brand: 'vale', type: 'accessory', shape: 'earrings', color: '#c09a48', price: 35.9, sizes: ['Única'], styles: ['elegante','minimalista','urbano'], occasions: ['casual','trabajo','universidad','noche'] },
+  { id: 'p9', name: 'Top negro de noche', brand: 'artemisa', type: 'top', shape: 'tee', color: '#34322f', price: 69.9, sizes: ['S','M','L'], styles: ['elegante','urbano'], occasions: ['noche'], tag: 'Nueva colección' },
+  { id: 'p10', name: 'Pantalón wide leg negro', brand: 'lila', type: 'bottom', shape: 'pants', color: '#383933', price: 139.9, sizes: ['S','M','L'], styles: ['elegante','urbano','minimalista'], occasions: ['noche','trabajo','universidad'] },
+  { id: 'p11', name: 'Mocasines clásicos', brand: 'marea', type: 'shoes', shape: 'loafers', color: '#715144', price: 149.9, sizes: ['36','37','38','39'], styles: ['elegante','minimalista'], occasions: ['trabajo','noche','casual'] },
+  { id: 'p12', name: 'Bolso mini bosque', brand: 'vale', type: 'bag', shape: 'bag', color: '#425d4d', price: 89.9, sizes: ['Única'], styles: ['urbano','elegante'], occasions: ['noche','casual','universidad'] },
+  { id: 'p13', name: 'Camisa azul cielo', brand: 'marea', type: 'top', shape: 'shirt', color: '#a7bcc3', price: 89.9, sizes: ['S','M','L'], styles: ['urbano','elegante'], occasions: ['trabajo','universidad','casual'] },
+  { id: 'p14', name: 'Pantalón cargo salvia', brand: 'artemisa', type: 'bottom', shape: 'pants', color: '#969e80', price: 109.9, sizes: ['S','M','L'], styles: ['urbano'], occasions: ['casual','universidad'] },
+  { id: 'p15', name: 'Zapatillas terracota', brand: 'marea', type: 'shoes', shape: 'sneakers', color: '#b9856c', price: 129.9, sizes: ['36','37','38','39'], styles: ['urbano','minimalista'], occasions: ['casual','universidad'] },
+  { id: 'p16', name: 'Mocasines negros', brand: 'lila', type: 'shoes', shape: 'loafers', color: '#393b34', price: 149.9, sizes: ['36','37','38','39'], styles: ['elegante','urbano','minimalista'], occasions: ['trabajo','noche'] },
+];

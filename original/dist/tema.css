@@ -1,0 +1,53 @@
+/* Outfitly · paleta aprobada el 18/10/2026.
+   Borgoña como identidad, marfil como base y rosa como acento.
+   Los tonos derivados se eligen para mantener legibles los estados y controles. */
+:root {
+  color-scheme: light;
+  --brand: #551c25;
+  --brand-hover: #702b3b;
+  --accent: #e3a0b3;
+  --accent-strong: #963e59;
+  --accent-soft: #f7e7ed;
+  --accent-subtle: #fcf5f7;
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #f2f1f0;
+  --ink: #242428;
+  --muted: #60616b;
+  --line: #e3e1e4;
+  --control-border: #8f8b93;
+  --on-brand: #fff9f3;
+  --on-brand-muted: #f0cdd7;
+  --danger: #a12f46;
+  --danger-soft: #fbe9ee;
+  --focus: #963e59;
+  --nav-background: #fffffff5;
+  --label-background: #ffffffd9;
+  --toggle-background: #ffffffed;
+  --close-background: #ffffffe6;
+  --overlay: #2c0e1866;
+  --shadow-soft: #3f151d1a;
+  --shadow-toast: #3f151d26;
+  --shadow-dialog: #2c0e1850;
+  --white-line: #ffffff20;
+  --white-border: #ffffff40;
+}
+
+.wordmark, h1, h2 { color: var(--brand); }
+.local-banner h2 { color: var(--on-brand); }
+.hero-image .vertical-note { color: var(--brand); }
+input, select, textarea, progress { accent-color: var(--brand); }
+input:not([type=radio]):not([type=checkbox]):not([type=color]), select, textarea,
+.search-field { border-color: var(--control-border); }
+input[aria-invalid=true]:not([type=radio]):not([type=checkbox]):not([type=color]),
+select[aria-invalid=true], textarea[aria-invalid=true] { border-color: var(--danger); }
+textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+/* El destino de navegación recibe foco, sin enmarcar toda la página. */
+#main:focus { outline: none; }
+[role=alert]:focus-visible { outline-color: var(--focus); }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+::selection { color: var(--brand); background: var(--accent-soft); }
+.favorite-toggle.selected { color: var(--accent-strong); background: var(--accent-soft); }
+.favorite-toggle.selected .icon { fill: var(--accent-strong); }
+.brand-card .brand-cover { background: var(--accent-soft); }
+.brand-card:nth-child(even) .brand-cover { background: var(--surface-muted); }
