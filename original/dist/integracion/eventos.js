@@ -124,7 +124,9 @@ export function createEventQueue({
         try {
           const response = await send(entry.payload);
           const result = await response.json();
-          if (!response.ok || result?.ok !== true || result.id_evento !== entry.id) throw new Error('Envío pendiente.');
+          // El receptor de Apps Script devuelve id; otros servidores devuelven id_evento.
+          const acceptedId = result?.id_evento ?? result?.id;
+          if (!response.ok || result?.ok !== true || acceptedId !== entry.id) throw new Error('Envío pendiente.');
           const latest = read(key);
           latest.pending = latest.pending.filter(x => x.id !== entry.id);
           latest.sent = [...new Set([...latest.sent, entry.id])].slice(-2000);
