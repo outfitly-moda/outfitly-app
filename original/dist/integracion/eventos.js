@@ -15,12 +15,45 @@ export function eventoCuenta(session, date) {
 export function eventoMarca(session, brand, date) {
   return { tipo_evento: 'MARCA_REGISTRADA', fecha_evento: fechaLima(date), usuario: usuario(session), marca: { id_marca: brand.id, nombre_marca: brand.name } };
 }
+
 export function eventoPedido(session, order) {
-  if (order.buyerId !== session?.account?.id) throw new Error('El pedido pertenece a otra cuenta.');
-  const lines = order.items.map(item => `${item.qty} × ${item.name} · talla ${item.size}${item.color ? ' · ' + item.color : ''} · S/ ${Number(item.amount).toFixed(2)}`);
-  if (order.isDemoData) lines.unshift('Pedido de demostración. Este registro no acredita un pago.');
-  return { tipo_evento: 'PEDIDO_REGISTRADO', fecha_evento: fechaLima(order.date), usuario: usuario(session), pedido: { id_pedido: order.id, detalle_pedido: lines.join('\n').slice(0, 8000), total_soles: Number(order.total) } };
+  if (order.buyerId !== session?.account?.id) {
+    throw new Error('El pedido pertenece a otra cuenta.');
+  }
+
+  const lines = order.items.map(item =>
+    `${item.qty} × ${item.name} · talla ${item.size} · S/ ${Number(item.amount).toFixed(2)}`
+  );
+
+  if (order.isDemoData) {
+    lines.unshift('Pedido de demostración. No acredita un pago.');
+  }
+
+  const producto = order.items[0] || {};
+
+  const imagen = producto.photo?.startsWith('assets/')
+    ? 'https://outfitly-moda.github.io/outfitly-app/' + producto.photo
+    : '';
+
+  return {
+    tipo_evento: 'PEDIDO_REGISTRADO',
+    fecha_evento: fechaLima(order.date),
+    usuario: usuario(session),
+
+    pedido: {
+      id_pedido: order.id,
+      detalle_pedido: lines.join('\n').slice(0, 8000),
+      total_soles: Number(order.total),
+      cantidad: order.items.reduce(
+        (total, item) => total + Number(item.qty), 0
+      ),
+      metodo_pago: order.paymentMethod || '',
+      nombre_marca: producto.brandName || '',
+      imagen_producto: imagen
+    }
+  };
 }
+
 export function idEvento(event) {
   return `${event.tipo_evento}:${event.pedido?.id_pedido || event.marca?.id_marca || event.usuario.id_usuario}`;
 }
