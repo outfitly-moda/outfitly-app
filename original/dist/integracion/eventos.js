@@ -12,9 +12,23 @@ function usuario(session) {
 export function eventoCuenta(session, date) {
   return { tipo_evento: 'CUENTA_CREADA', fecha_evento: fechaLima(date), usuario: usuario(session) };
 }
+
 export function eventoMarca(session, brand, date) {
-  return { tipo_evento: 'MARCA_REGISTRADA', fecha_evento: fechaLima(date), usuario: usuario(session), marca: { id_marca: brand.id, nombre_marca: brand.name } };
+  return {
+    tipo_evento: 'MARCA_REGISTRADA',
+    fecha_evento: fechaLima(date),
+    usuario: usuario(session),
+    marca: {
+      id_marca: brand.id,
+      nombre_marca: brand.name,
+      categoria: Array.isArray(brand.categories)
+        ? brand.categories.join(', ')
+        : brand.category || '',
+      descripcion: brand.description || ''
+    }
+  };
 }
+
 
 export function eventoPedido(session, order) {
   if (order.buyerId !== session?.account?.id) {
