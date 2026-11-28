@@ -24,7 +24,9 @@ export function eventoMarca(session, brand, date) {
       categoria: Array.isArray(brand.categories)
         ? brand.categories.join(', ')
         : brand.category || '',
-      descripcion: brand.description || ''
+descripcion: brand.description || '',
+direccion: brand.city || '',
+telefono: brand.whatsapp || ''
     }
   };
 }
@@ -61,7 +63,9 @@ export function eventoPedido(session, order) {
       cantidad: order.items.reduce(
         (total, item) => total + Number(item.qty), 0
       ),
-      metodo_pago: order.paymentMethod || '',
+metodo_pago: order.paymentMethod || '',
+direccion: [order.delivery?.address, order.delivery?.city].filter(Boolean).join(', '),
+telefono: order.delivery?.phone || '',
       nombre_marca: producto.brandName || '',
       imagen_producto: imagen
     }
@@ -247,12 +251,12 @@ async function enviarOutfitly(payload) {
     nombre: nombres[0] || '',
     apellido: nombres.slice(1).join(' '),
     correo: usuario.email || '',
-    telefono: usuario.telefono || '',
+telefono: pedido.telefono || marca.telefono || usuario.telefono || '',
     productos: pedido.detalle_pedido || '',
     cantidad: pedido.cantidad || '',
     total: pedido.total_soles ?? '',
     metodo_pago: pedido.metodo_pago || '',
-    direccion: pedido.direccion || '',
+direccion: pedido.direccion || marca.direccion || '',
     nombre_marca: marca.nombre_marca ||
       pedido.nombre_marca || '',
     categoria: marca.categoria || '',
