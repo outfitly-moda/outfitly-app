@@ -1,4 +1,4 @@
-import { createEventQueue } from './integracion/eventos.js';
+import { createEventQueue } from './integracion/eventos.js?v=20261127-entregas3';
 import {initialChat,beginAssistantReply,completeAssistantReply,updateChatContext,assistantRecommendation,createChatStore,missingContext} from './asistente/conversacion.js';
 import {assistantPage,assistantWidget,assistantStyleOptions} from './asistente/vista.js';
 import {locationInput,updateLocationFields,clearLocationFields} from './ubicacion/peru.js';
