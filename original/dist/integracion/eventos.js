@@ -12,23 +12,78 @@ function usuario(session) {
 export function eventoCuenta(session, date) {
   return { tipo_evento: 'CUENTA_CREADA', fecha_evento: fechaLima(date), usuario: usuario(session) };
 }
+
 export function eventoMarca(session, brand, date) {
-  return { tipo_evento: 'MARCA_REGISTRADA', fecha_evento: fechaLima(date), usuario: usuario(session), marca: { id_marca: brand.id, nombre_marca: brand.name } };
+  return {
+    tipo_evento: 'MARCA_REGISTRADA',
+    fecha_evento: fechaLima(date),
+    usuario: usuario(session),
+    marca: {
+      id_marca: brand.id,
+      nombre_marca: brand.name,
+      categoria: Array.isArray(brand.categories)
+        ? brand.categories.join(', ')
+        : brand.category || '',
+descripcion: brand.description || '',
+direccion: brand.city || '',
+telefono: brand.whatsapp || ''
+    }
+  };
 }
+
+
 export function eventoPedido(session, order) {
-  if (order.buyerId !== session?.account?.id) throw new Error('El pedido pertenece a otra cuenta.');
-  const lines = order.items.map(item => `${item.qty} × ${item.name} · talla ${item.size}${item.color ? ' · ' + item.color : ''} · S/ ${Number(item.amount).toFixed(2)}`);
-  if (order.isDemoData) lines.unshift('Pedido de demostración. Este registro no acredita un pago.');
-  return { tipo_evento: 'PEDIDO_REGISTRADO', fecha_evento: fechaLima(order.date), usuario: usuario(session), pedido: { id_pedido: order.id, detalle_pedido: lines.join('\n').slice(0, 8000), total_soles: Number(order.total) } };
+  if (order.buyerId !== session?.account?.id) {
+    throw new Error('El pedido pertenece a otra cuenta.');
+  }
+
+  const lines = order.items.map(item =>
+    `${item.qty} × ${item.name} · talla ${item.size} · S/ ${Number(item.amount).toFixed(2)}`
+  );
+
+  if (order.isDemoData) {
+    lines.unshift('Pedido de demostración. No acredita un pago.');
+  }
+
+  const producto = order.items[0] || {};
+
+  const imagen = producto.photo?.startsWith('assets/')
+    ? 'https://outfitly-moda.github.io/outfitly-app/' + producto.photo
+    : '';
+
+  return {
+    tipo_evento: 'PEDIDO_REGISTRADO',
+    fecha_evento: fechaLima(order.date),
+    usuario: usuario(session),
+
+    pedido: {
+      id_pedido: order.id,
+      detalle_pedido: lines.join('\n').slice(0, 8000),
+      total_soles: Number(order.total),
+      cantidad: order.items.reduce(
+        (total, item) => total + Number(item.qty), 0
+      ),
+metodo_pago: order.paymentMethod || '',
+direccion: [order.delivery?.address, order.delivery?.city].filter(Boolean).join(', '),
+telefono: order.delivery?.phone || '',
+      nombre_marca: producto.brandName || '',
+      imagen_producto: imagen
+    }
+  };
 }
+
 export function idEvento(event) {
   return `${event.tipo_evento}:${event.pedido?.id_pedido || event.marca?.id_marca || event.usuario.id_usuario}`;
 }
-export function createEventQueue({ getSession, storage = globalThis.localStorage, send = async (payload) => {
-  const status = await fetch('/api/outfitly/estado', {credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(10000)});
-  if (!status.ok || !(await status.json()).configurado) throw new Error('Envío pendiente.');
-  return fetch('/api/outfitly/eventos', { method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload), signal:AbortSignal.timeout(25000) });
-}, clock = Date.now, onError = () => {} } = {}) {
+
+export function createEventQueue({
+  getSession,
+  storage = globalThis.localStorage,
+  send = enviarOutfitly,
+  clock = Date.now,
+  onError = () => {}
+} = {}) {
+
   const fallback = new Map();
   let working = false;
   function read(key) {
@@ -85,4 +140,140 @@ export function createEventQueue({ getSession, storage = globalThis.localStorage
   }
   const safe = fn => (...args) => { try { return enqueue(fn(getSession(), ...args)); } catch (error) { onError(error); return false; } };
   return { enqueue, flush, cuenta: safe(eventoCuenta), marca: safe(eventoMarca), pedido: safe(eventoPedido), pending: () => read(EVENT_QUEUE_PREFIX + getSession()?.account?.id).pending.length };
+}
+
+const OUTFITLY_WORKER =
+  'https://outfitly-automatizaciones.outfitly-atencion.workers.dev/';
+
+const OUTFITLY_SITE_KEY =
+  '0x4AAAAAAGWcGETTFMiOXWGm';
+
+let cargaTurnstile;
+
+function cargarTurnstile() {
+  if (window.turnstile) {
+    return Promise.resolve();
+  }
+
+  if (!cargaTurnstile) {
+    cargaTurnstile = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+
+      script.src =
+        'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+
+      script.async = true;
+      script.onload = resolve;
+      script.onerror = reject;
+
+      document.head.appendChild(script);
+    }).catch(error => {
+      cargaTurnstile = null;
+      throw error;
+    });
+  }
+
+  return cargaTurnstile;
+}
+
+async function verificarOutfitly() {
+  await cargarTurnstile();
+
+  return new Promise((resolve, reject) => {
+    const contenedor = document.createElement('div');
+
+    contenedor.style.cssText =
+      'position:fixed;bottom:20px;right:15px;z-index:99999;background:white;border-radius:12px;box-shadow:0 4px 20px #0002;';
+
+    document.body.appendChild(contenedor);
+
+    let widget;
+    let terminado = false;
+
+    const finalizar = (error, token) => {
+      if (terminado) return;
+      terminado = true;
+
+      clearTimeout(timer);
+
+      if (widget !== undefined) {
+        window.turnstile.remove(widget);
+      }
+
+      contenedor.remove();
+
+      if (error) reject(error);
+      else resolve(token);
+    };
+
+    const timer = setTimeout(() => {
+      finalizar(new Error('Verificacion pendiente'));
+    }, 120000);
+
+    try {
+      widget = window.turnstile.render(contenedor, {
+        sitekey: OUTFITLY_SITE_KEY,
+        theme: 'light',
+        appearance: 'interaction-only',
+
+        callback: token => finalizar(null, token),
+
+        'error-callback': () =>
+          finalizar(new Error('Verificacion fallida')),
+
+        'expired-callback': () =>
+          finalizar(new Error('Verificacion expirada'))
+      });
+    } catch (error) {
+      finalizar(error);
+    }
+  });
+}
+
+async function enviarOutfitly(payload) {
+  const tipos = {
+    CUENTA_CREADA: 'registro_usuario',
+    PEDIDO_REGISTRADO: 'compra',
+    MARCA_REGISTRADA: 'registro_marca'
+  };
+
+  const usuario = payload.usuario || {};
+  const pedido = payload.pedido || {};
+  const marca = payload.marca || {};
+
+  const nombres = String(
+    usuario.nombre_usuario || ''
+  ).trim().split(/\s+/);
+
+  const datos = {
+    id: idEvento(payload),
+    tipo_registro: tipos[payload.tipo_evento],
+    nombre: nombres[0] || '',
+    apellido: nombres.slice(1).join(' '),
+    correo: usuario.email || '',
+telefono: pedido.telefono || marca.telefono || usuario.telefono || '',
+    productos: pedido.detalle_pedido || '',
+    cantidad: pedido.cantidad || '',
+    total: pedido.total_soles ?? '',
+    metodo_pago: pedido.metodo_pago || '',
+direccion: pedido.direccion || marca.direccion || '',
+    nombre_marca: marca.nombre_marca ||
+      pedido.nombre_marca || '',
+    categoria: marca.categoria || '',
+    descripcion: marca.descripcion || '',
+    estado: 'Registrado',
+    imagen_producto: pedido.imagen_producto || ''
+  };
+
+  datos.turnstile_token =
+    await verificarOutfitly();
+
+  return fetch(OUTFITLY_WORKER, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(datos),
+    signal: AbortSignal.timeout(60000)
+  });
 }
