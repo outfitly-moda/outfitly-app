@@ -145,10 +145,10 @@ export function createEventQueue({
 }
 
 const OUTFITLY_WORKER =
-  'https://outfitly-automatizaciones.outfitly-atencion.workers.dev/';
+  'https://outfitly-automatizaciones.danielavillol2006.workers.dev/';
 
 const OUTFITLY_SITE_KEY =
-  '0x4AAAAAAGWcGETTFMiOXWGm';
+  '0x4AAAAAAGcxNvl1h5rDQGrE';
 
 let cargaTurnstile;
 
